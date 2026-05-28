@@ -5,7 +5,13 @@
 
    
     <h4>Bem vinda à aplicação de servidor</h4>
-
+   
+       @auth
+        <h5>Olá {{Auth::user()->name}}</h5>
+       @endauth
+ 
+ 
+ 
         @if ($class) 
     <h3>Olá, turma {{$class}}</h3>
 

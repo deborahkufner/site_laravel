@@ -49,8 +49,15 @@
               <td>{{$user->name}}</td>
               <td>{{$user->email}}</td>
               <td>{{$user->nif}}</td>
-              <td><a href="{{route('users.view',$user->id )}}" class="btn btn-info">Ver</a></td>
-              <td><a href="{{route('users.delete',$user->id )}}" class="btn btn-danger">Deletar</a></td>
+              @auth
+                  <td><a href="{{route('users.view',$user->id )}}" class="btn btn-info">Ver</a></td>
+
+                @if (Auth::user()->email == 'admin@gmail.com')
+                  <td><a href="{{route('users.delete',$user->id )}}" class="btn btn-danger">Deletar</a></td>
+                @endif
+              @endauth
+              
+             
 
             </tr>
             @endforeach

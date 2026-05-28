@@ -5,6 +5,7 @@ use App\Http\Controllers\TaskController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UtilController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\DashboardController;
 
 
 // funcao
@@ -79,7 +80,9 @@ Route::get('/view_user/{id}', [UserController::class, 'viewUser']
 //ROTA que recebe os dados do user
 Route::put('/update-user', [UserController::class, 'updateUser'])->name('users.update');
 
-
+//Rota para Dashboard
+Route::get('/backoffice', [DashboardController::class, 'index']
+)->middleware('auth')->name('backoffice.index');
 
 //usuarios
 Route::get('/Usuarios', [UserController::class, 'todosUsuarios']
@@ -93,9 +96,10 @@ Route::get('/novaTarefa', [TaskController::class, 'funcaoTarefa']
 //TAREFAS
 // tasks = o que aparece na url, entao carrega o task controler, funcao allTasks, 
 //name; como chamarei
+
 //TASKS 
 Route::get('/tasks', [TaskController::class, 'allTasks']
-)->name('Tasks.all');
+)->name('Tasks.all')->middleware('auth'); // middleware protege certas rotas dependendo do login
 
 // nova tarefa na lista
 Route::post('/taskssave', [TaskController::class, 'novaTarefa']
@@ -108,8 +112,6 @@ Route::put('/update_task', [TaskController::class, 'updateTask']
 //editar as tarefas
 Route::get('/tasks/{id}', [TaskController::class, 'viewTask']
 )->name('tasks.show');
-
-
 
 
 
