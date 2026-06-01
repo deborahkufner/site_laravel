@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 
 class UserController extends Controller
 {
@@ -83,18 +84,24 @@ class UserController extends Controller
             'name'=>'required|string|max:50',
             ]);
 
+           $imagePath = null;
+ 
+        if($request->hasFile('photo')){
+             $imagePath = Storage::putFile('profilePics', $request->photo);
+        }
+
          db::table('users')
         ->where('id',$request->id)
         ->update([
             'name' =>$request->name,
              'address' =>$request->address,
-             'nif' =>$request->nif
+             'nif' =>$request->nif,
+             'photo' =>$imagePath
         ]);
  
         return redirect()->route('Todos_Usuarios')->with('message', 'User atualizado com sucesso!'); //essa msg vai aparecer pro utilizador
        
-
-        }
+       }
            
     }
 

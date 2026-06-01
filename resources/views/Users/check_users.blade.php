@@ -1,4 +1,4 @@
-  @extends('layouts.fo')  <!-- Este arquivo não é uma página completa -->
+t  @extends('layouts.fo')  <!-- Este arquivo não é uma página completa -->
 
 
     @section('content')
@@ -46,6 +46,9 @@
           @foreach ($usersFromDb as $user)
             <tr>
               <th scope="row">{{$user->id}}</th>
+              <td><img 
+                class="img-thumbnail" style="max-width: 100px; max-height: 100px;"
+                src="{{$user->photo? asset('storage/'.$user->photo): asset('images/noimg.avif')}}"</td> 
               <td>{{$user->name}}</td>
               <td>{{$user->email}}</td>
               <td>{{$user->nif}}</td>
@@ -56,8 +59,7 @@
                   <td><a href="{{route('users.delete',$user->id )}}" class="btn btn-danger">Deletar</a></td>
                 @endif
               @endauth
-              
-             
+                        
 
             </tr>
             @endforeach

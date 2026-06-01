@@ -17,6 +17,10 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    const TYPE_ADMIN = 7;
+    const TYPE_TEACHER = 2;
+    const TYPE_DEFAULT = 1;
+
     /**
      * Get the attributes that should be cast.
      *

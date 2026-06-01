@@ -22,8 +22,9 @@
                 <p>Palavra-passe inválida ou inexistente</p>
             @enderror
         </div>
- 
+        <p>Esqueceu-se da palavra-passe? Clique <a href="{{ route('password.request') }}">aqui</a></p>
         <button type="submit" class="btn btn-primary">Login</button>
+        
     </form>
 
 @endsection

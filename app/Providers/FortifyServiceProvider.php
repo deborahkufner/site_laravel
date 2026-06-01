@@ -67,11 +67,14 @@ class FortifyServiceProvider extends ServiceProvider
          Fortify::loginView(function () {
                     return view('auth.login');
          });
+
+         //funcao que abre a view  oara confirmar o email
+         Fortify::requestPasswordResetLinkView(function () {       
+            return view('auth.forgot-password'); 
+         });
+
+        // funcao que abre a view final de uodate da pass
+         Fortify::resetPasswordView(function (Request $request) {        return view('auth.reset-password', ['request' => $request]);    });
  
-
-
-
-
-
     }
 }

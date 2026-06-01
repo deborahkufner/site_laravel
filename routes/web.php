@@ -82,7 +82,7 @@ Route::put('/update-user', [UserController::class, 'updateUser'])->name('users.u
 
 //Rota para Dashboard
 Route::get('/backoffice', [DashboardController::class, 'index']
-)->middleware('auth')->name('backoffice.index');
+)->middleware('auth')->name('backoffice.index'); // middleware bloqueia a rota aonde apenas o utilizadores com autenticacao podem aceder. é um bloqueio, e encaminha direto pro login
 
 //usuarios
 Route::get('/Usuarios', [UserController::class, 'todosUsuarios']

@@ -4,7 +4,7 @@
     <h5>Info / Edição do User</h5>
 
 
-<form method="POST" action="{{route('users.update')}}">
+<form method="POST" action="{{route('users.update')}}" enctype="multipart/form-data"> <!-- vai receber ficheiors--> 
         @csrf
         @method('PUT') <!-- forma como vai par o servidor-->
         <input type="hidden" name="id" value="{{ $usersFromDb->id }}">
@@ -28,7 +28,14 @@
             <label for="exampleInputEmail1" class="form-label">NIF</label>
             <input value="{{ $usersFromDb->nif }}" name="nif" type="text" class="form-control" id="idname"  aria-describedby="emailHelp">
          </div>
-
+         <div>
+            <label for="exampleInputEmail1" class="form-label">Photo</label>
+            <input type="file" name = "photo" accept="image/*">
+            @error('photo')
+                <p>ficheiro inválido</p>
+            @enderror
+ 
+        </div>
 
 
         <button type="submit" class="btn btn-primary">Atualizar</button>
